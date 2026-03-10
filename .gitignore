@@ -1,0 +1,29 @@
+# Local .terraform directories
+**/.terraform/*
+**/.terragrunt-cache/*
+# .tfstate files
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl
+.terraform/
+# Crash log files
+crash.log
+
+# Ignore override files as they are usually used to override resources locally and so
+# are not checked in
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Temp files:
+*~
+*.swp
+.DS_Store
+
+# Files contain credentials info:
+/credentials.*
+/*.json
+
+# Ignore _backend.tf
+_backend.tf
