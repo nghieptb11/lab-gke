@@ -17,7 +17,9 @@ module "gke" {
   network_policy             = var.network_policy
   horizontal_pod_autoscaling = var.horizontal_pod_autoscaling
   filestore_csi_driver       = var.filestore_csi_driver
-
+  configure_ip_masq    = false
+  upstream_nameservers = []
+  stub_domains         = {}
   node_pools = var.node_pools
 
   node_pools_oauth_scopes = {
