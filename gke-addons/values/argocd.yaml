@@ -1,0 +1,76 @@
+global:
+  domain: argocd-nghieptb-gke-lab.webapp01.hblab.dev
+  ha:
+    enabled: false
+  nodeSelector:
+    node-role: "application"
+  tolerations:
+    - key: "node-role"
+      operator: "Equal"
+      value: "application"
+    - key: "arch"
+      operator: "Equal"
+      value: "amd64"
+  logging:
+    level: info
+
+controller:
+  resources:
+    requests:
+      memory: 256Mi
+      cpu: 50m
+    limits:
+      memory: 512Mi
+      cpu: 250m
+
+dex:
+  resources:
+    requests:
+      cpu: 10m
+      memory: 32Mi
+    limits:
+      cpu: 50m
+      memory: 128Mi
+
+configs:
+  params:
+    # Đây là nơi tin cậy nhất để cấu hình chế độ insecure
+    server.insecure: "true"
+
+server:
+  autoscaling:
+    enabled: false
+    minReplicas: 1
+  service:
+    type: NodePort
+    annotations: 
+      cloud.google.com/backend-config: '{"default": "argocd-backend-config"}'
+      cloud.google.com/neg: '{"ingress": true}'    
+  extraArgs:
+    - --insecure  
+
+# Security: Không cho phép chạy dưới quyền root
+containerSecurityContext:
+  runAsNonRoot: true
+  allowPrivilegeEscalation: false
+
+repoServer:
+  autoscaling:
+    enabled: true
+    minReplicas: 1
+  resources:
+    limits:
+      cpu: 250m
+      memory: 512Mi
+    requests:
+      cpu: 50m
+      memory: 256Mi
+
+# configs:
+#   params:
+#     # Bảo mật: Ép buộc sử dụng TLS và cấu hình HSTS
+#     server.insecure: false
+#   cm:
+#     # Tích hợp OIDC (ví dụ Google Workspace hoặc Okta) để quản lý User thay vì dùng mật khẩu admin tĩnh
+#     # dex.config: |
+#     #   ...

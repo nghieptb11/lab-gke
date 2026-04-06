@@ -6,4 +6,7 @@ locals {
   cluster_name = "${var.project_id}-${var.env}-cluster"
   first_zone = data.google_compute_zones.available.names[0] 
   all_zones  = data.google_compute_zones.available.names
+  repository_id = "${var.project_id}-${var.env}-registry"
+  secret_name = "${var.project_id}-${var.env}-secret"
+  
 }

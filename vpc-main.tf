@@ -11,6 +11,7 @@ module "vpc" {
       subnet_name   = local.subnet_name
       subnet_ip     = var.subnet_ip
       subnet_region = var.region
+      private_ip_google_access = var.private_ip_google_access
     }
   ]
 

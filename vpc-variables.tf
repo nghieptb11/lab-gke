@@ -13,5 +13,8 @@ variable "ip_range_services" {
   description = "The secondary ip range to use for services"
 }
 
-
+variable "private_ip_google_access" {
+  type        = bool
+  description = "Enable private IP Google access"
+}
 

@@ -21,7 +21,8 @@ module "gke" {
   upstream_nameservers = []
   stub_domains         = {}
   node_pools = var.node_pools
-
+  node_pools_labels = var.node_pools_labels
+  node_pools_taints = var.node_pools_taints
   node_pools_oauth_scopes = {
     all = [
       "https://www.googleapis.com/auth/logging.write",
@@ -29,7 +30,8 @@ module "gke" {
       "https://www.googleapis.com/auth/devstorage.read_only",
       "https://www.googleapis.com/auth/trace.append",
       "https://www.googleapis.com/auth/service.management",
-      "https://www.googleapis.com/auth/servicecontrol"
+      "https://www.googleapis.com/auth/servicecontrol",
+      "https://www.googleapis.com/auth/cloud-platform"
     ]
   }
 }

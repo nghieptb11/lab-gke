@@ -38,30 +38,23 @@ variable "filestore_csi_driver" {
 variable "node_pools" {
   type        = list(map(string))
   description = "List of maps containing node pools"
-  default = [
-    {
-      name               = "default-node-pool"
-      machine_type       = "e2-medium"
-      min_count          = 1
-      max_count          = 3
-      local_ssd_count    = 0
-      spot               = false
-      disk_size_gb       = 100
-      disk_type          = "pd-standard"
-      image_type         = "COS_CONTAINERD"
-      enable_gcfs        = false
-      enable_gvnic       = false
-      auto_repair        = true
-      auto_upgrade       = true
-      preemptible        = false
-      initial_node_count = 1
-    },
-  ]
 }
 
+variable "node_pools_labels" {
+  type        = map(map(string))
+  description = "Labels cho từng Node Pool"
+  default     = { all = {} }
+}
+
+variable "node_pools_taints" {
+  type        = map(list(map(string)))
+  description = "Taints để cô lập Node Pool"
+  default     = { all = [] }
+}
 
 variable "deletion_protection" {
   type        = bool
   description = "Enable deletion protection"
   default     = true
 }
+

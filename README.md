@@ -44,3 +44,7 @@ Lệnh trên sẽ tự động:
 1. Sinh file `_backend.tf` với Backend block của GCS cho môi trường `${ENV}`.
 2. Quét các file `_vars/dev.*.tfvars` để map các tham số cụ thể.
 3. Thực thi trực tiếp lệnh Terraform.
+
+
+# Kubeclt get new cluster credential
+gcloud container clusters get-credentials [TÊN_CLUSTER] --zone [ZONE] --project [PROJECT_ID]
